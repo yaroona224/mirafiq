@@ -36,6 +36,7 @@
 | `full_name` | text | ✔ | |
 | `phone` | text | — | |
 | `job_title` | text | — | فني تكييف، كهربائي… |
+| `specialty` | text | — | تكييف / كهرباء / سباكة / نظافة / زراعة… — يحدد التوكيل التلقائي |
 | `is_active` | bool | ✔ | افتراضي true — نعطّل ولا نحذف |
 | `created_at` | timestamptz | ✔ | تلقائي |
 
@@ -46,6 +47,10 @@
 | `id` | uuid | ✔ | تلقائي |
 | `name` | text | ✔ | |
 | `client_name` | text | — | الجهة المالكة |
+| `owner_phone` | text | — | جوال المالك (للمحاضر والتقارير) |
+| `owner_email` | text | — | |
+| `location` | text | — | الحي أو رابط الخريطة |
+| `supervisor_id` | uuid | — | → `profiles.id` |
 | `is_active` | bool | ✔ | افتراضي true |
 | `created_at` | timestamptz | ✔ | تلقائي |
 
@@ -70,5 +75,31 @@ Supabase ينشئ `auth.users` تلقائياً. هذا الجدول يضيف ع
 |--------|-------|:------:|--------|
 | `id` | uuid | ✔ | → `auth.users.id` |
 | `full_name` | text | — | |
-| `role` | text | ✔ | admin / supervisor / technician |
+| `role` | text | ✔ | admin / supervisor / technician / sales / quality / maintenance_manager |
+| `employee_id` | uuid | — | → `employees.id` — يربط حساب الفني بسجله |
+| `phone` | text | — | |
+| `created_at` | timestamptz | ✔ | تلقائي |
+
+## service_types
+كتالوج الخدمات اللي تنضاف للعقود. (المرحلة الأولى — `migrations/001_phase1_foundation.sql`)
+
+| العمود | النوع | إلزامي | ملاحظة |
+|--------|-------|:------:|--------|
+| `id` | uuid | ✔ | تلقائي |
+| `name` | text | ✔ | فريد |
+| `specialty` | text | — | فارغ = أي فني |
+| `category` | text | ✔ | صيانة / مراجعة دورية / زراعة / نظافة / أخرى — تقسّم التقرير الشهري |
+| `default_frequency` | text | ✔ | يومي / أسبوعي / شهري / ربع سنوي / سنوي |
+| `is_active` | bool | ✔ | افتراضي true |
+| `created_at` | timestamptz | ✔ | تلقائي |
+
+## project_members
+فريق كل مشروع. التوكيل التلقائي يختار منه أولاً.
+
+| العمود | النوع | إلزامي | ملاحظة |
+|--------|-------|:------:|--------|
+| `id` | uuid | ✔ | تلقائي |
+| `site_id` | uuid | ✔ | → `sites.id` |
+| `employee_id` | uuid | ✔ | → `employees.id` — فريد مع `site_id` |
+| `is_primary` | bool | ✔ | افتراضي false |
 | `created_at` | timestamptz | ✔ | تلقائي |

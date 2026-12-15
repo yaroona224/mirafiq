@@ -11,8 +11,8 @@
 
 :root {
   /* ---------- الهوية (تأتي من قاعدة البيانات) ---------- */
-  --brand-primary: #0d5c63;
-  --brand-secondary: #c8781f;
+  --brand-primary: #3d2451;
+  --brand-secondary: #8a2a3f;
   --radius: 10px;
   --font-body: "IBM Plex Sans Arabic", system-ui, sans-serif;
 

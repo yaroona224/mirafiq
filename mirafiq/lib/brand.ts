@@ -3,11 +3,11 @@ import type { Brand } from "@/lib/types";
 /** الهوية الافتراضية — تُستخدم قبل ربط قاعدة البيانات وعند أي خطأ. */
 export const DEFAULT_BRAND: Brand = {
   id: 1,
-  company_name: "شركة المرافق",
-  logo_url: null,
-  logo_letter: "م",
-  color_primary: "#0D5C63",
-  color_secondary: "#C8781F",
+  company_name: "كلين حلول",
+  logo_url: "/brand/hulul-mark-white.png",
+  logo_letter: "ح",
+  color_primary: "#3D2451",
+  color_secondary: "#8A2A3F",
   radius: 10,
   font_family: "IBM Plex Sans Arabic",
 };
@@ -25,6 +25,14 @@ export const BRAND_PRESETS: Array<Pick<
   Brand,
   "company_name" | "logo_letter" | "color_primary" | "color_secondary" | "radius" | "font_family"
 >> = [
+  {
+    company_name: "كلين حلول",
+    logo_letter: "ح",
+    color_primary: "#3D2451",
+    color_secondary: "#8A2A3F",
+    radius: 10,
+    font_family: "IBM Plex Sans Arabic",
+  },
   {
     company_name: "المرافق المتقدمة",
     logo_letter: "م",
