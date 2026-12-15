@@ -99,6 +99,10 @@ export type Task = {
   employee_id: string | null;
   kind: TaskKind;
   status: TaskStatus;
+  due_date: string | null;
+  source: TaskSource;
+  contract_id: string | null;
+  contract_service_id: string | null;
   created_at: string;
 };
 
@@ -128,3 +132,45 @@ export type ProjectMember = {
   is_primary: boolean;
   created_at: string;
 };
+
+export type TaskSource = "يدوي" | "عقد" | "جودة";
+
+export type ContractStatus = "مسودة" | "ساري" | "منتهي";
+
+export type Contract = {
+  id: string;
+  site_id: string;
+  code: string | null;
+  start_date: string;
+  end_date: string;
+  off_days: number[];
+  visit_day: number | null;
+  status: ContractStatus;
+  notes: string | null;
+  created_by: string | null;
+  generated_at: string | null;
+  created_at: string;
+};
+
+export type ContractService = {
+  id: string;
+  contract_id: string;
+  service_type_id: string;
+  frequency: Frequency;
+  weekday: number | null;
+  month_day: number | null;
+  notes: string | null;
+  created_at: string;
+};
+
+export type TimeOff = {
+  id: string;
+  employee_id: string | null;
+  starts_on: string;
+  ends_on: string;
+  reason: string | null;
+  created_at: string;
+};
+
+/** أيام الأسبوع بترتيب Postgres: 0 = الأحد. */
+export const WEEKDAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
